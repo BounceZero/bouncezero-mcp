@@ -1,0 +1,23 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - bouncezeroApiKey
+    properties:
+      bouncezeroApiKey:
+        type: string
+        description: Your BounceZero API key (bz_live_...) from https://app.bouncezero.io/integration
+      bouncezeroBaseUrl:
+        type: string
+        default: https://app.bouncezero.io/api/v1
+        description: Optional BounceZero API base URL
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['index.js'],
+      env: {
+        BOUNCEZERO_API_KEY: config.bouncezeroApiKey,
+        BOUNCEZERO_BASE_URL: config.bouncezeroBaseUrl || 'https://app.bouncezero.io/api/v1'
+      }
+    })

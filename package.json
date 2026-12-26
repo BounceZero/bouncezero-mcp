@@ -1,0 +1,40 @@
+{
+  "name": "bouncezero-mcp",
+  "version": "1.0.0",
+  "description": "Official BounceZero Model Context Protocol (MCP) server for Claude Desktop, Cursor, Windsurf, Cline, and AI GTM Agents",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "email-verification",
+    "email-validation",
+    "deliverability",
+    "ai-agents",
+    "bouncezero"
+  ],
+  "license": "MIT",
+  "homepage": "https://bouncezero.io/mcp-email-verification",
+  "author": {
+    "name": "BOUNCEZERO LTD",
+    "email": "support@bouncezero.io",
+    "url": "https://bouncezero.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BounceZero/bouncezero-mcp.git"
+  },
+  "bin": {
+    "bouncezero-mcp": "./index.js"
+  },
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "server.py",
+    "smithery.yaml",
+    "server.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

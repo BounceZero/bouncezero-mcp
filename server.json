@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.BounceZero/bouncezero-mcp",
+  "description": "Deterministic SMTP, catch all, and Secure Email Gateway verification MCP server by BounceZero Ltd.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/BounceZero/bouncezero-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registry_type": "npm",
+      "identifier": "bouncezero-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environment_variables": [
+        {
+          "name": "BOUNCEZERO_API_KEY",
+          "description": "BounceZero API key from https://app.bouncezero.io/integration (100 free monthly credits)",
+          "is_required": true,
+          "is_secret": true
+        }
+      ]
+    }
+  ]
+}
