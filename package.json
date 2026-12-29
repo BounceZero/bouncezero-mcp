@@ -8,6 +8,13 @@
     "email-verification",
     "email-validation",
     "deliverability",
+    "smtp",
+    "claude",
+    "cursor",
+    "windsurf",
+    "cline",
+    "clay",
+    "cold-email",
     "ai-agents",
     "bouncezero"
   ],
@@ -31,6 +38,7 @@
     "server.py",
     "smithery.yaml",
     "server.json",
+    "glama.json",
     "LICENSE",
     "README.md"
   ],
