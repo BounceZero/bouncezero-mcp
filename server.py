@@ -99,6 +99,19 @@ def _base_url() -> str:
     return (os.environ.get("BOUNCEZERO_BASE_URL") or DEFAULT_BASE_URL).strip().rstrip("/")
 
 
+def _sanitize_untrusted(val, depth: int = 0):
+    if depth > 8 or val is None:
+        return val
+    if isinstance(val, str):
+        cleaned = " ".join("".join(ch if ord(ch) >= 32 and ord(ch) != 127 else " " for ch in val).split())
+        return cleaned[:240]
+    if isinstance(val, list):
+        return [_sanitize_untrusted(item, depth + 1) for item in val]
+    if isinstance(val, dict):
+        return {k: _sanitize_untrusted(v, depth + 1) for k, v in val.items()}
+    return val
+
+
 def call_bouncezero(method: str, path: str, body=None) -> dict:
     key = _api_key()
     if not key:
@@ -113,13 +126,13 @@ def call_bouncezero(method: str, path: str, body=None) -> dict:
         headers={
             "X-API-Key": key,
             "Content-Type": "application/json",
-            "User-Agent": "bouncezero-mcp-py/1.0.0",
+            "User-Agent": "bouncezero-mcp-py/1.0.2",
         },
     )
     try:
         with urllib.request.urlopen(req, timeout=35) as resp:
             raw = resp.read().decode("utf-8")
-            return json.loads(raw) if raw else {}
+            return _sanitize_untrusted(json.loads(raw)) if raw else {}
     except urllib.error.HTTPError as exc:
         err_body = exc.read().decode("utf-8", errors="replace")
         try:

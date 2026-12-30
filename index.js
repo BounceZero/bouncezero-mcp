@@ -111,6 +111,25 @@ const TOOLS = [
   },
 ];
 
+function sanitizeUntrustedStrings(val, depth = 0) {
+  if (depth > 8 || val === null || val === undefined) return val;
+  if (typeof val === 'string') {
+    const cleaned = val.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/g, ' ').replace(/[\r\n]+/g, ' ').trim();
+    return cleaned.length > 240 ? cleaned.slice(0, 240) : cleaned;
+  }
+  if (Array.isArray(val)) {
+    return val.map(item => sanitizeUntrustedStrings(item, depth + 1));
+  }
+  if (typeof val === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(val)) {
+      out[k] = sanitizeUntrustedStrings(v, depth + 1);
+    }
+    return out;
+  }
+  return val;
+}
+
 async function callBounceZero(method, path, bodyObj) {
   const apiKey = getApiKey();
   if (!apiKey) {
@@ -124,8 +143,9 @@ async function callBounceZero(method, path, bodyObj) {
     headers: {
       'X-API-Key': apiKey,
       'Content-Type': 'application/json',
-      'User-Agent': 'bouncezero-mcp/1.0.0',
+      'User-Agent': 'bouncezero-mcp/1.0.2',
     },
+    signal: AbortSignal.timeout(40000),
   };
   if (bodyObj !== undefined) {
     init.body = JSON.stringify(bodyObj);
@@ -142,7 +162,7 @@ async function callBounceZero(method, path, bodyObj) {
     const detail = (data && (data.detail || data.error)) || `HTTP ${resp.status}`;
     throw new Error(`BounceZero API error (${resp.status}): ${detail}`);
   }
-  return data;
+  return sanitizeUntrustedStrings(data);
 }
 
 async function handleToolCall(name, args) {
