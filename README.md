@@ -1,5 +1,7 @@
 # BounceZero Official MCP Server (`bouncezero-mcp`)
 
+[![BounceZero MCP Server on Glama](https://glama.ai/mcp/servers/BounceZero/bouncezero-mcp/badges/score.svg)](https://glama.ai/mcp/servers/BounceZero/bouncezero-mcp)
+
 Give **Claude Desktop**, **Cursor**, **Windsurf**, **VS Code Copilot**, **Cline**, and custom AI GTM Agents deterministic email verification, synchronous 100 email batch cleaning, and MX Secure Email Gateway intelligence (`Mimecast`, `Proofpoint`, `Microsoft 365`, `Google Workspace`, `Yahoo`) with `$0` charged on `unknown` verdicts.
 
 Built by **BOUNCEZERO LTD** (England & Wales Co. No. `17153835`, UK ICO `ZC132839`). Ships with both **zero dependency Node.js (`index.js`)** and **zero dependency Python (`server.py`)** runtimes.
@@ -32,6 +34,13 @@ Once installed from `npm` (`npm install -g bouncezero-mcp`) or `uvx` (`uvx --fro
 3. `inspect_domain_mx`: Fingerprint MX infrastructure (`Google Workspace`, `Microsoft 365`, `Mimecast`, `Proofpoint`, `Yahoo`), SPF, DMARC, and catch all risk.
 4. `analyze_email_list`: Pre scan list syntax, role based addresses, and provider mix.
 5. `submit_or_check_bulk_job`: Queue up to `10,000` emails asynchronously or poll completion status by `job_id`.
+
+## Online Inspection on Glama
+
+Browse the full tool schema, quality score, and test `bouncezero-mcp` online on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/BounceZero/bouncezero-mcp):
+
+* Inspect all 5 tool schemas and server quality checks at `https://glama.ai/mcp/servers/BounceZero/bouncezero-mcp`
+* Test calls interactively in your browser via [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Documentation & Support
 
