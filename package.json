@@ -1,6 +1,7 @@
 {
   "name": "bouncezero-mcp",
-  "version": "1.0.0",
+  "mcpName": "io.github.BounceZero/bouncezero-mcp",
+  "version": "1.0.1",
   "description": "Official BounceZero Model Context Protocol (MCP) server for Claude Desktop, Cursor, Windsurf, Cline, and AI GTM Agents",
   "keywords": [
     "mcp",
